@@ -1,315 +1,407 @@
 import React, { useState, useEffect } from 'react'
 
 const App = () => {
-  const [randomNumber, setRandomNumber] = useState(42)
-  const [randomColor, setRandomColor] = useState("bg-red-500")
-  const [randomDestiny, setRandomDestiny] = useState("Eat pizza")
-  const [clickCount, setClickCount] = useState(0)
-  const [currentTime, setCurrentTime] = useState(new Date())
-  const [randomJoke, setRandomJoke] = useState("")
-  const [weather, setWeather] = useState("☀️ Sunny")
-  const [stockPrice, setStockPrice] = useState(420.69)
+  const [displayText, setDisplayText] = useState('')
+  const [command, setCommand] = useState('')
+  const [output, setOutput] = useState([])
+  const [glitch, setGlitch] = useState(false)
+  const [matrixRain, setMatrixRain] = useState([])
+  const [currentTime, setCurrentTime] = useState('')
+  const [visitorCount, setVisitorCount] = useState(1337)
 
-  const randomFacts = [
-    "🍕 Pineapple on pizza was invented in Canada",
-    "🐙 Octopuses have three hearts",
-    "🍌 Bananas are berries, but strawberries aren't",
-    "🦄 The unicorn is Scotland's national animal",
-    "🌊 94% of life on Earth is aquatic",
-    "🐪 Camels have three eyelids",
-    "🎵 'Happy Birthday' is copyrighted until 2030",
-    "🦷 You can't lick your own elbow",
-    "🐄 Cows have best friends and get stressed when separated",
-    "🍄 The world's largest living organism is a fungus",
-    "🐬 Dolphins have names for each other",
-    "🍪 The average person eats 35,000 cookies in their lifetime"
-  ]
-
-  const randomColors = [
-    "bg-red-500", "bg-blue-500", "bg-green-500", "bg-purple-500",
-    "bg-pink-500", "bg-yellow-500", "bg-indigo-500", "bg-orange-500",
-    "bg-cyan-500", "bg-emerald-500", "bg-fuchsia-500", "bg-rose-500"
-  ]
-
-  const randomEmojis = ["🚀", "⚡", "💎", "🎯", "🔥", "✨", "⭐", "🌈", "🎪", "🎭", "🎨", "🎰"]
-
-  const jokes = [
-    "Why don't scientists trust atoms? Because they make up everything!",
-    "What do you call a fake noodle? An impasta!",
-    "Why did the scarecrow win an award? He was outstanding in his field!",
-    "I told my wife she was drawing her eyebrows too high. She looked surprised.",
-    "What do you call a fish with no eyes? A fsh!",
-    "Why don't eggs tell jokes? They'd crack each other up!"
-  ]
-
-  const weatherOptions = ["☀️ Sunny", "🌧️ Rainy", "⛈️ Stormy", "❄️ Snowy", "🌈 Rainbow", "🌪️ Tornado", "☁️ Cloudy", "🔥 Heatwave"]
-  const products = ["🍕 Pizza", "🍔 Burger", "🌮 Taco", "🥗 Salad", "🍣 Sushi", "🍜 Ramen", "🥨 Pretzel", "🍦 Ice Cream"]
-
+  const fullText = '>_ SYSTEM_ACCESS: GRANTED // HACKER: ACTIVE // TARGET: PORTFOLIO'
+  
+  // Matrix Rain Effect
   useEffect(() => {
-    const timer = setInterval(() => setCurrentTime(new Date()), 1000)
-    return () => clearInterval(timer)
+    const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン01'
+    const columns = 50
+    const drops = []
+    for (let i = 0; i < columns; i++) {
+      drops[i] = Math.random() * -100
+    }
+    
+    const interval = setInterval(() => {
+      const newRain = []
+      for (let i = 0; i < columns; i++) {
+        const char = chars[Math.floor(Math.random() * chars.length)]
+        drops[i] += 0.5
+        if (drops[i] > 100) drops[i] = -10
+        newRain.push({ char, pos: drops[i], col: i * 20 })
+      }
+      setMatrixRain(newRain)
+    }, 50)
+    
+    return () => clearInterval(interval)
   }, [])
 
-  const handleRandomize = () => {
-    setRandomNumber(Math.floor(Math.random() * 9999999))
-    setRandomColor(randomColors[Math.floor(Math.random() * randomColors.length)])
-    setRandomDestiny(["Eat pizza", "Take nap", "Do nothing", "Be awesome", "Dance now", "Learn React", "Pet a cat", "Drink water"][Math.floor(Math.random() * 8)])
-    setRandomJoke(jokes[Math.floor(Math.random() * jokes.length)])
-    setWeather(weatherOptions[Math.floor(Math.random() * weatherOptions.length)])
-    setStockPrice((Math.random() * 1000).toFixed(2))
-    setClickCount(prev => prev + 1)
+  // Typing Effect
+  useEffect(() => {
+    let i = 0
+    const typing = setInterval(() => {
+      if (i < fullText.length) {
+        setDisplayText(fullText.slice(0, i + 1))
+        i++
+      } else {
+        clearInterval(typing)
+      }
+    }, 50)
+    return () => clearInterval(typing)
+  }, [])
+
+  // Clock
+  useEffect(() => {
+    const updateClock = () => {
+      setCurrentTime(new Date().toLocaleTimeString('en-US', { hour12: false }))
+    }
+    updateClock()
+    const interval = setInterval(updateClock, 1000)
+    return () => clearInterval(interval)
+  }, [])
+
+  // Glitch Effect
+  useEffect(() => {
+    const glitchInterval = setInterval(() => {
+      setGlitch(true)
+      setTimeout(() => setGlitch(false), 100)
+    }, 3000)
+    return () => clearInterval(glitchInterval)
+  }, [])
+
+  const commands = {
+    help: () => [
+      'Available commands:',
+      '  help     - Show this message',
+      '  skills   - Display hacking skills',
+      '  projects - Show recent projects',
+      '  contact  - Get contact info',
+      '  clear    - Clear terminal',
+      '  whoami   - About the hacker',
+      '  exploit  - Run a random exploit',
+      '  status   - System status',
+      '  matrix   - Matrix mode 🟢',
+    ],
+    skills: () => [
+      '⚡ CORE COMPETENCIES:',
+      '  > Penetration Testing    ████████████ 100%',
+      '  > Reverse Engineering    ███████████░ 95%',
+      '  > Network Security       ████████████ 100%',
+      '  > Cryptography          ██████████░░ 85%',
+      '  > Web Exploitation      ████████████ 100%',
+      '  > Malware Analysis      ███████████░ 92%',
+      '  > Social Engineering    ████████████ 98%',
+      '',
+      '🛠️ TOOLS MASTERY:',
+      '  > Metasploit, Burp Suite, Wireshark',
+      '  > Nmap, John the Ripper, Hydra',
+      '  > IDA Pro, Ghidra, OllyDbg',
+      '  > Python, C++, Assembly, Bash',
+    ],
+    projects: () => [
+      '🔓 RECENT OPERATIONS:',
+      '',
+      '  [2024] Zero-Day Exploit - Fortune 500 Company',
+      '    > Successfully identified and patched RCE vulnerability',
+      '    > Bounty: $50,000',
+      '',
+      '  [2023] Blockchain Security Audit',
+      '    > Discovered critical smart contract vulnerability',
+      '    > Secured $10M in assets',
+      '',
+      '  [2023] Red Team Operation - Government Agency',
+      '    > Achieved full domain compromise in 48 hours',
+      '    > Delivered comprehensive security report',
+      '',
+      '  [2022] Malware Reverse Engineering',
+      '    > Analyzed state-sponsored APT malware',
+      '    > Created detection signatures',
+    ],
+    contact: () => [
+      '📡 SECURE COMMUNICATION CHANNELS:',
+      '',
+      '  > PGP Key: 0xDEADBEEF1337',
+      '  > Signal: +1 (555) HACK-ERS',
+      '  > Session: 05a7b3c9d2e1f4a8b6c7d9e0f1a2b3c4',
+      '  > Matrix: @hacker:matrix.org',
+      '  > GitHub: /anonymous-h4x0r',
+      '',
+      '⚠️ "Use encrypted channels only. Stay anonymous."',
+    ],
+    whoami: () => [
+      '👤 PROFILE:',
+      '',
+      '  Alias: 0x5H4D0W // The Ghost',
+      '  Role: Senior Security Researcher',
+      '  Location: 🌐 Anonymous',
+      '  Mission: Making the internet safer, one exploit at a time',
+      '',
+      '  "I don\'t break systems, I break bad security"',
+      '  Experience: 10+ years in cybersecurity',
+      '  Certifications: OSCP, OSWE, CISSP',
+    ],
+    exploit: () => [
+      '🚨 EXPLOIT EXECUTED:',
+      `  > Target: ${['NSA Server', 'Dark Web Node', 'Government DB', 'Bank Mainframe', 'Satellite Uplink'][Math.floor(Math.random() * 5)]}`,
+      `  > Payload: ${['Reverse Shell', 'Privilege Escalation', 'SQL Injection', 'Buffer Overflow', 'Zero-Day'][Math.floor(Math.random() * 5)]}`,
+      '  > Status: SUCCESS ✅',
+      `  > Access Level: ${['ROOT', 'ADMIN', 'SYSTEM', 'GOD MODE'][Math.floor(Math.random() * 4)]}`,
+      `  > Data Exfiltrated: ${Math.floor(Math.random() * 1000)}GB`,
+      '',
+      '  > Covering tracks... DONE',
+      '  > Deleting logs... DONE',
+      '  > Closing backdoor... FAILED (kept for persistence)',
+    ],
+    status: () => [
+      '🖥️ SYSTEM STATUS:',
+      `  > Uptime: ${Math.floor(Math.random() * 999)} days, ${Math.floor(Math.random() * 24)} hours`,
+      '  > Load Average: 0.01, 0.05, 0.08',
+      '  > Memory Usage: 1337MB / 8192MB',
+      '  > Network: TOR connection active 🟢',
+      '  > VPN: Multi-hop active 🟢',
+      '  > Firewall: Stealth mode 🟢',
+      '  > IDS/IPS: Bypassed 🟢',
+      '  > Current IP: 127.0.0.1 (localhost - safe)',
+    ],
+    matrix: () => [
+      '🟢 MATRIX MODE ACTIVATED',
+      'Wake up, Neo...',
+      'Follow the white rabbit.',
+      'Knock, knock, Neo.',
+      '',
+      '[Matrix code raining in background]',
+    ],
+  }
+
+  const handleCommand = (e) => {
+    e.preventDefault()
+    if (!command.trim()) return
+
+    const cmd = command.toLowerCase().trim()
+    let response = []
+    
+    if (commands[cmd]) {
+      response = commands[cmd]()
+    } else if (cmd === 'clear') {
+      setOutput([])
+      setCommand('')
+      return
+    } else {
+      response = [`Command not found: ${cmd}. Type 'help' for available commands.`]
+    }
+    
+    setOutput([...output, { type: 'input', text: `> ${command}` }, { type: 'output', text: response }])
+    setCommand('')
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-violet-800">
-      {/* Animated Background Particles */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        {[...Array(20)].map((_, i) => (
+    <div className="relative min-h-screen bg-black overflow-hidden">
+      {/* Matrix Rain Background */}
+      <div className="fixed inset-0 pointer-events-none">
+        {matrixRain.map((drop, i) => (
           <div
             key={i}
-            className="absolute text-2xl animate-ping"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDuration: `${Math.random() * 3 + 2}s`,
-              animationDelay: `${Math.random() * 5}s`,
-              opacity: 0.3
-            }}
+            className="absolute text-green-500 font-mono text-sm opacity-30"
+            style={{ top: `${drop.pos}%`, left: `${drop.col}px` }}
           >
-            {randomEmojis[i % randomEmojis.length]}
+            {drop.char}
           </div>
         ))}
       </div>
 
-      {/* Header */}
-      <header className="bg-black/50 backdrop-blur-md sticky top-0 z-50 border-b border-white/10">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex justify-between items-center flex-wrap gap-4">
-            <h1 className="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-pink-500 animate-pulse">
-              🤪 RandomStuff™ Ultra Deluxe 🤪
-            </h1>
-            <div className="space-x-3">
-              <button onClick={handleRandomize} className="px-5 py-2 bg-gradient-to-r from-yellow-500 to-pink-500 hover:from-yellow-600 hover:to-pink-600 rounded-lg transition text-white font-semibold shadow-lg">
-                🎲 RANDOMIZE ALL
-              </button>
-              <button className="px-5 py-2 bg-white/10 hover:bg-white/20 rounded-lg transition text-white">
-                📊 Stats: {clickCount}
-              </button>
+      {/* Scanline Effect */}
+      <div className="fixed inset-0 pointer-events-none bg-gradient-to-b from-transparent via-green-500/5 to-transparent animate-scan"></div>
+
+      {/* Glitch Overlay */}
+      {glitch && (
+        <div className="fixed inset-0 pointer-events-none bg-green-500/10 mix-blend-difference animate-glitch"></div>
+      )}
+
+      {/* Main Content */}
+      <div className="relative z-10 container mx-auto px-4 py-6">
+        {/* Header with HUD */}
+        <div className="border border-green-500/30 bg-black/90 rounded-lg p-4 mb-6 backdrop-blur-sm shadow-[0_0_20px_rgba(0,255,0,0.1)]">
+          <div className="flex justify-between items-center flex-wrap gap-4 text-green-500 font-mono text-sm">
+            <div className="flex gap-4">
+              <span className="text-green-400">┌─[</span>
+              <span className="text-red-500">root@h4x0r</span>
+              <span className="text-green-400">]─[</span>
+              <span className="text-blue-400">~/portfolio</span>
+              <span className="text-green-400">]</span>
+            </div>
+            <div className="flex gap-4">
+              <span className="text-yellow-400">⚡ {visitorCount} visitors</span>
+              <span className="text-cyan-400">🕒 {currentTime} UTC</span>
+              <span className="text-green-400 animate-pulse">● ONLINE</span>
             </div>
           </div>
         </div>
-      </header>
 
-      {/* Live Stats Bar */}
-      <div className="bg-black/30 backdrop-blur-sm border-b border-white/10">
-        <div className="container mx-auto px-4 py-3">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-            <div className="text-white">
-              <span className="text-purple-300">⏰ Time:</span> {currentTime.toLocaleTimeString()}
+        {/* Main Terminal Window */}
+        <div className="border border-green-500/30 bg-black/90 rounded-lg backdrop-blur-sm shadow-[0_0_30px_rgba(0,255,0,0.2)] overflow-hidden">
+          {/* Terminal Header */}
+          <div className="bg-black/80 border-b border-green-500/30 px-4 py-2 flex items-center gap-2">
+            <div className="flex gap-2">
+              <div className="w-3 h-3 rounded-full bg-red-500"></div>
+              <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+              <div className="w-3 h-3 rounded-full bg-green-500"></div>
             </div>
-            <div className="text-white">
-              <span className="text-purple-300">🎲 Randomness:</span> {Math.floor(Math.random() * 100)}%
-            </div>
-            <div className="text-white">
-              <span className="text-purple-300">💎 Chaos Level:</span> ∞
-            </div>
-            <div className="text-white">
-              <span className="text-purple-300">🚀 Speed:</span> FAST AF
+            <div className="flex-1 text-center text-green-500 font-mono text-sm">root@h4x0r:~/portfolio</div>
+            <div className="text-green-500 text-xs">[HACK THE PLANET]</div>
+          </div>
+
+          {/* ASCII Art Banner */}
+          <div className="p-6 border-b border-green-500/30">
+            <pre className={`text-green-500 font-mono text-xs sm:text-sm overflow-x-auto ${glitch ? 'animate-glitch-text' : ''}`}>
+{`
+╔═══════════════════════════════════════════════════════════════════╗
+║                                                                   ║
+║    ██╗  ██╗ █████╗  ██████╗██╗  ██╗███████╗██████╗               ║
+║    ██║  ██║██╔══██╗██╔════╝██║  ██║██╔════╝██╔══██╗              ║
+║    ███████║███████║██║     ███████║█████╗  ██████╔╝              ║
+║    ██╔══██║██╔══██║██║     ██╔══██║██╔══╝  ██╔══██╗              ║
+║    ██║  ██║██║  ██║╚██████╗██║  ██║███████╗██║  ██║              ║
+║    ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝              ║
+║                                                                   ║
+║    ██████╗  ██████╗ ██████╗ ████████╗███████╗ ██████╗             ║
+║    ██╔══██╗██╔═══██╗██╔══██╗╚══██╔══╝██╔════╝██╔═══██╗            ║
+║    ██████╔╝██║   ██║██████╔╝   ██║   █████╗  ██║   ██║            ║
+║    ██╔══██╗██║   ██║██╔══██╗   ██║   ██╔══╝  ██║   ██║            ║
+║    ██████╔╝╚██████╔╝██║  ██║   ██║   ███████╗╚██████╔╝            ║
+║    ╚═════╝  ╚═════╝ ╚═╝  ╚═╝   ╚═╝   ╚══════╝ ╚═════╝             ║
+║                                                                   ║
+╚═══════════════════════════════════════════════════════════════════╝
+`}
+            </pre>
+            <div className="mt-4 text-green-500 font-mono text-sm">
+              {displayText}
+              <span className="animate-blink">_</span>
             </div>
           </div>
+
+          {/* Terminal Output */}
+          <div className="p-6 font-mono text-sm h-[400px] overflow-y-auto custom-scrollbar">
+            {output.map((line, idx) => (
+              <div key={idx} className="mb-2">
+                {line.type === 'input' ? (
+                  <div className="text-yellow-400">{line.text}</div>
+                ) : (
+                  <div className="text-green-400 ml-4">
+                    {line.text.map((textLine, i) => (
+                      <div key={i} className="mb-1">{textLine}</div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+            
+            {/* Current Input Line */}
+            <form onSubmit={handleCommand} className="mt-4 flex items-center">
+              <span className="text-green-500 mr-2">└─[$]</span>
+              <span className="text-blue-400 mr-2">~/portfolio&gt;</span>
+              <input
+                type="text"
+                value={command}
+                onChange={(e) => setCommand(e.target.value)}
+                className="flex-1 bg-transparent outline-none text-green-400 font-mono"
+                autoFocus
+                spellCheck="false"
+              />
+            </form>
+          </div>
+        </div>
+
+        {/* Stats Bar */}
+        <div className="mt-6 border border-green-500/30 bg-black/90 rounded-lg p-4 backdrop-blur-sm">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-4 text-green-500 font-mono text-xs">
+            <div>
+              <span className="text-gray-500">ENCRYPTION:</span>
+              <span className="ml-2 text-green-400">AES-256 🟢</span>
+            </div>
+            <div>
+              <span className="text-gray-500">TOR STATUS:</span>
+              <span className="ml-2 text-green-400">CONNECTED 🟢</span>
+            </div>
+            <div>
+              <span className="text-gray-500">FIREWALL:</span>
+              <span className="ml-2 text-green-400">ACTIVE 🟢</span>
+            </div>
+            <div>
+              <span className="text-gray-500">INTRUSIONS:</span>
+              <span className="ml-2 text-yellow-400">0 DETECTED</span>
+            </div>
+            <div>
+              <span className="text-gray-500">BACKDOORS:</span>
+              <span className="ml-2 text-red-400">3 ACTIVE</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="mt-6 text-center text-green-500/50 font-mono text-xs">
+          <p>⚠️ FOR EDUCATIONAL PURPOSES ONLY ⚠️</p>
+          <p className="mt-1">Type 'help' to see available commands | Stay anonymous, stay safe</p>
         </div>
       </div>
 
-      {/* Hero Section with Counter */}
-      <section className="relative overflow-hidden py-16">
-        <div className="container mx-auto px-4 text-center relative z-10">
-          <div className="inline-block mb-6 text-8xl animate-bounce">🎲</div>
-          <h2 className="text-5xl md:text-7xl font-bold mb-6 text-white">
-            Random Stuff Generator
-          </h2>
-          <p className="text-xl text-purple-200 mb-4">
-            🔥 {Math.floor(Math.random() * 1000)} people are currently wasting time here 🔥
-          </p>
-          <button 
-            onClick={handleRandomize}
-            className="px-10 py-5 bg-white text-purple-900 font-bold rounded-full text-xl hover:scale-110 transition transform shadow-2xl mb-8"
-          >
-            🎲 MAKE MORE RANDOM STUFF 🎲
-          </button>
-          
-          {/* Randomness Indicator */}
-          <div className="flex justify-center gap-2">
-            {[...Array(5)].map((_, i) => (
-              <div key={i} className={`w-12 h-2 rounded-full ${randomColors[i % randomColors.length]} animate-pulse`}></div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Random Facts Grid - NOW BIGGER */}
-      <section className="container mx-auto px-4 py-16">
-        <h3 className="text-4xl font-bold text-white mb-8 text-center">
-          🤯 {randomFacts.length} Random Facts You Never Asked For
-        </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {randomFacts.map((fact, index) => (
-            <div key={index} className={`${randomColors[index % randomColors.length]} bg-opacity-20 backdrop-blur-sm rounded-2xl p-6 hover:scale-105 transition transform cursor-pointer border border-white/20 group`}>
-              <div className="text-5xl mb-3 group-hover:rotate-12 transition">{randomEmojis[index % randomEmojis.length]}</div>
-              <p className="text-white text-base">{fact}</p>
-              <div className="mt-3 text-xs text-purple-300">👍 {Math.floor(Math.random() * 999)} likes</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Random Generators Row */}
-      <section className="container mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {/* Random Number Generator */}
-          <div className="bg-gradient-to-br from-pink-600 to-orange-600 rounded-3xl p-6 text-center text-white hover:scale-105 transition">
-            <div className="text-6xl mb-3">🎲</div>
-            <h4 className="text-xl font-bold mb-3">Random Number</h4>
-            <div className="text-4xl font-bold mb-4 font-mono">{randomNumber.toLocaleString()}</div>
-            <button onClick={handleRandomize} className="px-4 py-2 bg-white/20 rounded-lg hover:bg-white/30">Generate New</button>
-          </div>
-          
-          {/* Random Color Generator */}
-          <div className="bg-gradient-to-br from-green-600 to-teal-600 rounded-3xl p-6 text-center text-white hover:scale-105 transition">
-            <div className="text-6xl mb-3">🎨</div>
-            <h4 className="text-xl font-bold mb-3">Random Color</h4>
-            <div className={`w-full h-24 rounded-lg ${randomColor} mb-4 shadow-lg`}></div>
-            <button onClick={handleRandomize} className="px-4 py-2 bg-white/20 rounded-lg hover:bg-white/30">Pick Color</button>
-          </div>
-          
-          {/* Destiny Generator */}
-          <div className="bg-gradient-to-br from-purple-600 to-indigo-600 rounded-3xl p-6 text-center text-white hover:scale-105 transition">
-            <div className="text-6xl mb-3">🔮</div>
-            <h4 className="text-xl font-bold mb-3">Your Destiny</h4>
-            <p className="text-xl mb-4 font-bold">{randomDestiny}</p>
-            <button onClick={handleRandomize} className="px-4 py-2 bg-white/20 rounded-lg hover:bg-white/30">Change Fate</button>
-          </div>
-
-          {/* Stock Market Simulator */}
-          <div className="bg-gradient-to-br from-yellow-600 to-red-600 rounded-3xl p-6 text-center text-white hover:scale-105 transition">
-            <div className="text-6xl mb-3">📈</div>
-            <h4 className="text-xl font-bold mb-3">Random Stock</h4>
-            <div className="text-3xl font-bold mb-2">${stockPrice}</div>
-            <div className={`text-sm ${Math.random() > 0.5 ? 'text-green-300' : 'text-red-300'} mb-3`}>
-              {Math.random() > 0.5 ? '▲ +' : '▼ '}{(Math.random() * 10).toFixed(2)}%
-            </div>
-            <button onClick={handleRandomize} className="px-4 py-2 bg-white/20 rounded-lg hover:bg-white/30">Buy/HODL</button>
-          </div>
-        </div>
-      </section>
-
-      {/* Joke & Weather Section */}
-      <section className="container mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Random Joke */}
-          <div className="bg-gradient-to-br from-blue-600 to-cyan-600 rounded-3xl p-8">
-            <div className="flex items-start gap-4">
-              <div className="text-7xl">😄</div>
-              <div>
-                <h4 className="text-2xl font-bold text-white mb-3">Random Joke of the Second</h4>
-                <p className="text-white text-xl mb-4">{randomJoke || jokes[0]}</p>
-                <button onClick={handleRandomize} className="px-5 py-2 bg-white/20 rounded-lg text-white hover:bg-white/30">Another Joke ➡️</button>
-              </div>
-            </div>
-          </div>
-
-          {/* Weather Report */}
-          <div className="bg-gradient-to-br from-emerald-600 to-teal-600 rounded-3xl p-8">
-            <div className="flex items-start gap-4">
-              <div className="text-7xl">{weather.split(' ')[0]}</div>
-              <div>
-                <h4 className="text-2xl font-bold text-white mb-3">Current Weather</h4>
-                <p className="text-white text-xl mb-2">{weather}</p>
-                <p className="text-white/80 text-sm">Temperature: {(Math.random() * 50 - 10).toFixed(1)}°C</p>
-                <button onClick={handleRandomize} className="mt-4 px-5 py-2 bg-white/20 rounded-lg text-white hover:bg-white/30">Change Weather 🔄</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Shopping Cart Simulator */}
-      <section className="container mx-auto px-4 py-16">
-        <div className="bg-white/10 backdrop-blur-md rounded-3xl p-8">
-          <h3 className="text-3xl font-bold text-white mb-6 text-center">
-            🛒 Random Shopping Cart 🛒
-          </h3>
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
-            {products.map((product, i) => (
-              <div key={i} className="text-center cursor-pointer hover:scale-110 transition">
-                <div className="text-6xl mb-2">{product.split(' ')[0]}</div>
-                <div className="text-white text-sm">{product}</div>
-                <div className="text-yellow-400 text-xs">${(Math.random() * 30).toFixed(2)}</div>
-              </div>
-            ))}
-          </div>
-          <div className="text-center mt-8">
-            <button className="px-8 py-3 bg-gradient-to-r from-green-500 to-blue-500 rounded-full text-white font-bold hover:scale-105 transition">
-              🛍️ Buy Random Stuff (${(Math.random() * 500).toFixed(2)})
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* Achievement Badges */}
-      <section className="container mx-auto px-4 py-16">
-        <h3 className="text-3xl font-bold text-white mb-8 text-center">
-          🏆 Achievements Unlocked 🏆
-        </h3>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {["Time Waster", "Click Master", "Random Lord", "Chaos Bringer", "Destiny Seeker", "Joke Enjoyer", "Color Wizard", "Speed Demon"].map((achievement, i) => (
-            <div key={i} className="bg-gradient-to-r from-yellow-500 via-pink-500 to-purple-500 rounded-2xl p-4 text-center text-white hover:scale-105 transition cursor-pointer">
-              <div className="text-4xl mb-2">🏅</div>
-              <div className="font-bold">{achievement}</div>
-              <div className="text-xs opacity-75">Level {Math.floor(Math.random() * 10)}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Footer with MORE random stuff */}
-      <footer className="bg-black/50 backdrop-blur-md mt-20 py-10">
-        <div className="container mx-auto px-4 text-center">
-          <div className="flex justify-center gap-4 mb-6 flex-wrap">
-            <span className="text-purple-300">⚡ Powered by Pure Chaos</span>
-            <span className="text-purple-300">🎲 Randomness Certified</span>
-            <span className="text-purple-300">🚀 No Refunds Available</span>
-            <span className="text-purple-300">💩 100% Organic Nonsense</span>
-          </div>
-          
-          <p className="text-purple-200 mb-3 text-lg">
-            🎉 You've generated {clickCount} random things! Keep going! 🎉
-          </p>
-          
-          <div className="flex justify-center gap-4 mb-6">
-            <div className="px-4 py-2 bg-white/10 rounded-full text-white text-sm">
-              📊 Randomness Level: {Math.min(clickCount * 2, 100)}%
-            </div>
-            <div className="px-4 py-2 bg-white/10 rounded-full text-white text-sm">
-              💎 Chaos Index: {Math.floor(Math.random() * 9000 + 1000)}
-            </div>
-          </div>
-
-          <div className="flex justify-center gap-3 flex-wrap mb-6">
-            {["😀", "🎉", "🚀", "💩", "🦄", "🍕", "🐙", "🍌", "🔥", "⚡", "💎", "🎯"].map((emoji, i) => (
-              <span key={i} className="text-3xl hover:scale-150 transition transform cursor-pointer inline-block animate-bounce" style={{ animationDelay: `${i * 0.1}s` }}>
-                {emoji}
-              </span>
-            ))}
-          </div>
-          
-          <p className="text-sm text-purple-300">
-            Built with ⚡ Tailwind CSS & Absolute Madness • Last randomized: {currentTime.toLocaleTimeString()}
-          </p>
-          <p className="text-xs text-purple-400 mt-2">
-            Warning: This website may cause spontaneous dancing, random laughter, and excessive clicking.
-          </p>
-        </div>
-      </footer>
+      <style jsx>{`
+        @keyframes blink {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0; }
+        }
+        
+        @keyframes scan {
+          0% { transform: translateY(-100%); }
+          100% { transform: translateY(100%); }
+        }
+        
+        @keyframes glitch {
+          0% { transform: translate(0); }
+          20% { transform: translate(-2px, 2px); }
+          40% { transform: translate(-2px, -2px); }
+          60% { transform: translate(2px, 2px); }
+          80% { transform: translate(2px, -2px); }
+          100% { transform: translate(0); }
+        }
+        
+        @keyframes glitch-text {
+          0% { text-shadow: -2px 0 red, 2px 0 blue; }
+          50% { text-shadow: 2px 0 red, -2px 0 blue; }
+          100% { text-shadow: -2px 0 red, 2px 0 blue; }
+        }
+        
+        .animate-blink {
+          animation: blink 1s step-end infinite;
+        }
+        
+        .animate-scan {
+          animation: scan 8s linear infinite;
+        }
+        
+        .animate-glitch {
+          animation: glitch 0.1s linear infinite;
+        }
+        
+        .animate-glitch-text {
+          animation: glitch-text 0.1s linear infinite;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar {
+          width: 8px;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-track {
+          background: #000;
+          border-left: 1px solid rgba(0, 255, 0, 0.3);
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+          background: rgba(0, 255, 0, 0.5);
+          border-radius: 4px;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+          background: rgba(0, 255, 0, 0.8);
+        }
+      `}</style>
     </div>
   )
 }
